@@ -38,6 +38,7 @@ const email = testDataGenerator.generateEmail();
 await registerPage.personalDetailsRegister(userData.firstname, userData.lastname,email, userData.password, userData.password)
 await registerPage.clickRegisterButton();
 await expect(registerPage.verifyRegister).toHaveText('Your registration completed');
+await registerPage.pause();
 await registerPage.clickContinueButton();
  
 })
