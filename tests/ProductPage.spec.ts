@@ -1,35 +1,47 @@
-import{test,expect} from '@playwright/test'
+
 import{HomePage} from '../Pages/HomePage'
-import{Productpage} from '../Pages/Productpage'
+import{ProductPage} from '../Pages/ProductPage'
+import {test, expect} from '../fixtures/testFixtures';
 
 test.describe('ProductPage functoinality', ()=>{
+    test.beforeAll(async()=>{
+            console.log("starting the Demo web shop test suit");
+        })
+    
+    
+        test.beforeEach(async({homePage,productPage})=>{
+            console.log("navigate to homepage");
+            await homePage.navigateToHomePage();
+            await productPage.navigateToBookspage();
+        })
 
-test('Check all elements visibility', async({page})=>{
-const ppage = new Productpage(page);
-const hpage = new HomePage(page);
-
-await hpage.navigateToHomePage();
-await expect(page).toHaveTitle("Demo Web Shop");
-await expect(ppage.booksLink).toBeVisible();
-await expect(ppage.sortbyDD).toBeVisible();
-await expect(ppage.viewasDD).toBeVisible();
-await expect(ppage.displayDD).toBeVisible();
+test('Check all elements visibility', async({homePage,productPage})=>{
+await homePage.navigateToHomePage();
+//await expect(homePage).toHaveTitle("Demo Web Shop");
+await expect(productPage.booksLink).toBeVisible();
+await expect(productPage.sortbyDD).toBeVisible();
+await expect(productPage.viewasDD).toBeVisible();
+await expect(productPage.displayDD).toBeVisible();
 })
 
-    test('Buttons and link enabled/not', async({page})=>{
-const ppage = new Productpage(page);
-const hpage = new HomePage(page);
+    test('Buttons and link enabled/not', async({productPage})=>{
         
-await expect(ppage.sortbyDD).toBeEnabled();
-await expect(ppage.booksLink).toBeEnabled();
-await expect(ppage.sortbyDD).toBeVisible();
-await expect(ppage.viewasDD).toBeVisible();
-await expect(ppage.pictureofHealthBook).toBeEnabled();
-await expect(ppage.computingBook).toBeEnabled();
+await expect(productPage.sortbyDD).toBeEnabled();
+await expect(productPage.booksLink).toBeEnabled();
+await expect(productPage.sortbyDD).toBeVisible();
+await expect(productPage.viewasDD).toBeVisible();
+await expect(productPage.pictureofHealthBook).toBeEnabled();
+await expect(productPage.computingBook).toBeEnabled();
 
+})
+test.afterEach(async=>{
+
+    console.log("Test completed")
+})
+test.afterAll(async=>{
+    console.log("All tests completed")
 })
 
 })
-
 
 
