@@ -23,7 +23,7 @@ export class CartPage extends BasePage{
 super(page);
 this.shoppingcart = page.getByRole('link', {name: 'Shopping cart'});
 this.selectBook =  page.getByRole('row', { name: 'Picture of Fiction Fiction 24.00 5' })
-this.Qty = page.locator('qty-input valid').nth(1);
+this.Qty = page.locator('qty-input valid').nth(2);
 this.updateShoppingcart = page.getByRole('button', {name:'Update shopping cart'})
 this.continueShopping = page.getByRole('button', {name: 'Continue shopping'})
 this.discountcode = page.getByRole('textbox', {name:'discountcouponcode'})
