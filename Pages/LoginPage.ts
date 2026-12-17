@@ -9,7 +9,7 @@ readonly loginButton: Locator;
 readonly logoutButton:Locator;
 
 constructor(page:Page){
-    super(page);
+super(page);
 this.emailInput= page.getByRole('textbox',{name:'Email'});
 this.passwordInput=page.getByRole('textbox',{name:'Password'});
 this.loginButton=page.getByRole('button',{name:'Log in'});
