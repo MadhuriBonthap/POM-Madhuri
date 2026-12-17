@@ -1,7 +1,7 @@
 import{Page, Locator} from '@playwright/test'
 import {BasePage} from './BasePage'
 
-export class Productpage extends BasePage{
+export class ProductPage extends BasePage{
 readonly booksLink : Locator;
 readonly sortbyDD: Locator;
 readonly viewasDD: Locator;
@@ -23,6 +23,9 @@ this.computingBook = page.getByRole('img', {name: 'Picture of Computing and Inte
 this.copyofcomputingBook= page.getByRole('img', {name: "Picture of Copy of Computing and Internet EX"})
 this.pictureofFictionBook = page.getByRole('img', {name: "Picture of Fiction"})
 this.pictureofHealthBook=page.getByRole('img', {name:'Picture of Health Book'});
+}
+async navigateToBookspage(){
+    await this.navigate("https://demowebshop.tricentis.com/books");
 }
 
 async Clickbookslink(){
